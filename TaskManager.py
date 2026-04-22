@@ -12,3 +12,11 @@ class TaskManager:
         }
         self.tasks.append(task)
         return task
+
+    def deleteTask(self, task_id):
+        # Deletes a task by its ID and returns True if removed, otherwise False
+        for task in self.tasks:
+            if task["id"] == task_id:
+                self.tasks.remove(task)
+                return True
+        return False
